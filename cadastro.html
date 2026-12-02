@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEEKLOV - Cadastro</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body class="bg-zinc-950 text-white min-h-screen flex items-center justify-center p-4">
+
+    <div class="max-w-md w-full bg-zinc-900 border border-zinc-800 p-6 rounded-2xl shadow-xl">
+
+        <!-- Logo (o fundo da imagem é branco, então ela fica dentro de um cartão branco) -->
+        <div class="bg-white rounded-xl p-3 mb-5 flex justify-center">
+            <img src="./assets/Logo GEEKLOV_ Música e Conexões.png" alt="GEEKLOV" class="h-28 w-auto">
+        </div>
+
+        <p class="text-sm text-zinc-400 mb-6 text-center">Cadastre seu perfil musical 🎵</p>
+
+        <!-- Envio direto via POST -->
+        <form action="./cadastrar.php" method="POST" class="space-y-4">
+            
+            <div>
+                <label class="block text-xs text-zinc-300 font-semibold uppercase mb-1">Nome Completo</label>
+                <input type="text" name="nome" required class="w-full bg-zinc-800 border border-zinc-700 rounded-lg py-2 px-3 text-sm focus:outline-none focus:border-emerald-500">
+            </div>
+
+            <div>
+                <label class="block text-xs text-zinc-300 font-semibold uppercase mb-1">E-mail</label>
+                <input type="email" name="email" required class="w-full bg-zinc-800 border border-zinc-700 rounded-lg py-2 px-3 text-sm focus:outline-none focus:border-emerald-500">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs text-zinc-300 font-semibold uppercase mb-1">Senha</label>
+                    <input type="password" name="senha" required class="w-full bg-zinc-800 border border-zinc-700 rounded-lg py-2 px-3 text-sm focus:outline-none focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-xs text-zinc-300 font-semibold uppercase mb-1">Nascimento</label>
+                    <input type="date" name="data_nascimento" required class="w-full bg-zinc-800 border border-zinc-700 rounded-lg py-2 px-3 text-sm focus:outline-none focus:border-emerald-500 text-zinc-400">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs text-zinc-300 font-semibold uppercase mb-1">Gênero</label>
+                    <select name="genero" required class="w-full bg-zinc-800 border border-zinc-700 rounded-lg py-2 px-3 text-sm focus:outline-none focus:border-emerald-500 text-zinc-300">
+                        <option value="Homem">Homem</option>
+                        <option value="Mulher">Mulher</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs text-zinc-300 font-semibold uppercase mb-1">Objetivo</label>
+                    <select name="objetivo" required class="w-full bg-zinc-800 border border-zinc-700 rounded-lg py-2 px-3 text-sm focus:outline-none focus:border-emerald-500 text-zinc-300">
+                        <option value="Relacionamento">Encontro</option>
+                        <option value="Cia para Shows">Ir a Shows</option>
+                        <option value="Novas Amizades">Amizade</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs text-zinc-300 font-semibold uppercase mb-1">Artista Favorito</label>
+                <input type="text" name="artista_favorito" required placeholder="Ex: Arctic Monkeys" class="w-full bg-zinc-800 border border-zinc-700 rounded-lg py-2 px-3 text-sm focus:outline-none focus:border-emerald-500">
+            </div>
+
+            <div>
+                <label class="block text-xs text-zinc-300 font-semibold uppercase mb-2">Estilos Musicais</label>
+                <div class="grid grid-cols-2 gap-2 text-xs text-zinc-300">
+                    <label class="flex items-center gap-2"><input type="checkbox" name="generos[]" value="Rock"> Rock</label>
+                    <label class="flex items-center gap-2"><input type="checkbox" name="generos[]" value="Pop"> Pop</label>
+                    <label class="flex items-center gap-2"><input type="checkbox" name="generos[]" value="Indie"> Indie</label>
+                    <label class="flex items-center gap-2"><input type="checkbox" name="generos[]" value="Geek/OST"> Geek/Anime</label>
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-black font-bold py-3 rounded-lg text-sm transition mt-4">
+                Cadastrar Perfil
+            </button>
+        </form>
+    </div>
+
+</body>
+</html>
